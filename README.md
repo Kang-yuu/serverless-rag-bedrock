@@ -1,6 +1,6 @@
 # 서버리스 RAG: S3 + Lambda + Bedrock
 
-상시 서버 없이 AWS 서버리스(S3, Lambda, Bedrock)만으로 한국어 정책 문서 질의응답(RAG)을 구축하고, 검색 정확도·지연 시간·비용을 측정한 논문용 코드입니다.
+상시 서버 없이 AWS 서버리스(S3, Lambda, Bedrock)만으로 한국어 정책 문서 질의응답(RAG)을 구축하고, 검색 정확도·지연 시간·비용을 측정한 프로젝트용 코드입니다.
 
 - 문서: 『2026 한 권으로 통하는 고용노동정책』(335쪽, 정책 항목 174개). 인덱싱 범위는 PDF 24~335쪽.
 - 리전: `ap-southeast-2`(시드니)
@@ -64,7 +64,7 @@ Python 3.12, AWS CLI, 그리고 Bedrock 모델 접근 권한이 있는 IAM 사�
 pip install -r requirements.txt
 ```
 
-**1. 원문 준비**: 고용노동부에서 배포한 PDF를 `data/2026_한_권으로_통하는_고용노동정책.pdf`로 저장합니다. 저작권 때문에 이 저장소에는 포함하지 않았습니다.
+**1. 원문 준비**: [고용노동부 주요 발간물](https://www.moel.go.kr/info/publicdata/majorpublish/majorPublishView.do?bbs_seq=20260201254)에서 PDF를 받아 `data/2026_한_권으로_통하는_고용노동정책.pdf`로 저장합니다. 저작권 때문에 이 저장소에는 포함하지 않았습니다.
 
 **2. 로컬 파이프라인** (2~3번 단계만 Bedrock을 호출하며, 비용은 수 센트 이하입니다)
 
