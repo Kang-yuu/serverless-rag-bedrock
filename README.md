@@ -2,7 +2,7 @@
 
 상시 서버 없이 AWS 서버리스(S3, Lambda, Bedrock)만으로 한국어 정책 문서 질의응답(RAG)을 구축하고, 검색 정확도·지연 시간·비용을 측정한 프로젝트용 코드입니다.
 
-- 문서: 『2026 한 권으로 통하는 고용노동정책』(335쪽, 정책 항목 174개). 인덱싱 범위는 PDF 24~335쪽.
+- 문서: [『2026 한 권으로 통하는 고용노동정책』](https://www.moel.go.kr/info/publicdata/majorpublish/majorPublishView.do?bbs_seq=20260201254)(335쪽, 정책 항목 174개). 인덱싱 범위는 PDF 24~335쪽.
 - 리전: `ap-southeast-2`(시드니)
 - 임베딩: `amazon.titan-embed-text-v2:0` (1024차원)
 - 생성: `amazon.nova-lite-v1:0` (비교용 `amazon.nova-micro-v1:0`)
