@@ -10,13 +10,7 @@
 
 ## 아키텍처
 
-```
-raw/*.pdf 업로드 ──▶ rag-index Lambda ──▶ index/chunks.json, index/embeddings.npy
-                    (추출→정제→청킹→임베딩)
-
-클라이언트 ──SigV4──▶ rag-query Function URL (AWS_IAM)
-                    질문 임베딩 → hybrid top-k → Bedrock 생성 → {answer, sources}
-```
+![아키텍처](docs/architecture.png)
 
 - 인덱스는 콜드 스타트에서 한 번 읽어 전역 변수에 캐시합니다.
 - Knowledge Bases·OpenSearch·VPC를 쓰지 않아 상시 요금이 없습니다.
@@ -33,6 +27,8 @@ raw/*.pdf 업로드 ──▶ rag-index Lambda ──▶ index/chunks.json, inde
 | dense | B500 | 0.433 (13/30) | 0.600 (18/30) | 0.733 (22/30) | 0.538 |
 | dense | B1000 | 0.367 (11/30) | 0.500 (15/30) | 0.633 (19/30) | 0.447 |
 
+![E1 Hit@3](docs/e1_hit3.svg)
+
 **답변 정확도** (사람 채점, `results/20261118_154512_e2_quality_rag_vs_no_rag/`): RAG 29/30 정답, 검색 없는 같은 모델은 4/30.
 
 **E2 지연 시간** (`results/20261118_113515_e2_coldwarm/`, 한국 클라이언트 → 시드니, p50)
@@ -42,7 +38,11 @@ raw/*.pdf 업로드 ──▶ rag-index Lambda ──▶ index/chunks.json, inde
 | 콜드 (10회) | 3,525 ms | 1,706 ms |
 | 웜 (10회) | 1,841 ms | 1,002 ms |
 
+![E2 지연 시간 구성](docs/latency.svg)
+
 **E3 비용** (`results/20261118_115847_e3_cost/`): 요청당 약 $0.00036. 측정 실험 전체 비용은 약 $0.058. 같은 기능을 EC2(t4g.nano) 상시 운영으로 할 때(월 $8.29 고정)와 비교한 손익분기점은 월 약 11만 요청입니다(Lambda 무료 사용량 반영 시 약 20만).
+
+![E3 월 비용](docs/cost.svg)
 
 ## 폴더
 
@@ -51,6 +51,7 @@ src/       추출·청킹·임베딩·검색·평가·생성 공통 코드
 lambda/    index_handler.py, query_handler.py
 scripts/   배포·측정·집계 스크립트
 app/       Streamlit 시연 화면 (Function URL 호출 클라이언트)
+docs/      README 그림 (그래프는 scripts/make_figures.py로 생성)
 data/      평가셋 eval_questions_v2.csv (원문 PDF는 포함하지 않음)
 results/   실험 결과 (타임스탬프 폴더별)
 config.json  리전·모델 ID·단가(출처 포함)
