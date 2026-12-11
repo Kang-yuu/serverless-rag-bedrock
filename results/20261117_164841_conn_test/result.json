@@ -1,0 +1,25 @@
+{
+  "region": "ap-southeast-2",
+  "question": "산업계와 협업해 구직 청년과 재직 청년을 함께 지원하는 사업은 몇 살 청년이 참여할 수 있어?",
+  "gold_answer": "15세~34세 청년",
+  "embed": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "dim": 1024,
+    "norm": 1.0,
+    "input_tokens": 58,
+    "chars": 52,
+    "ms": 3056
+  },
+  "generate": {
+    "model_id": "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "input_tokens": 3327,
+    "output_tokens": 94,
+    "ms": 1254,
+    "retrieved": [
+      "A-0001",
+      "A-0000",
+      "A-0005"
+    ],
+    "answer": "산업계와 협업해 구직 청년과 재직 청년을 함께 지원하는 **청년미래플러스사업**은 **15세~34세 청년**이 참여할 수 있습니다.\n\n출처: 청년미래플러스사업 (PDF 25쪽)"
+  }
+}

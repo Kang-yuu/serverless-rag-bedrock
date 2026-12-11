@@ -1,0 +1,19 @@
+{
+  "region": "ap-southeast-2",
+  "question_qid": "Q01",
+  "embed": {
+    "model_id": "amazon.titan-embed-text-v2:0",
+    "status": "ok",
+    "dim": 1024,
+    "norm": 1.0,
+    "input_tokens": 58,
+    "chars": 52,
+    "ms": 3027,
+    "note": "첫 실행 출력이 잘려 같은 질문으로 1회 재호출한 값"
+  },
+  "generate": {
+    "model_id": "au.anthropic.claude-haiku-4-5-20251001-v1:0",
+    "status": "error",
+    "error": "ResourceNotFoundException: Model use case details have not been submitted for this account. Fill out the Anthropic use case details form before using the model. If you have already filled out the form, try again in 15 minutes."
+  }
+}

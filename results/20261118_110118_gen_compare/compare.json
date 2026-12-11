@@ -1,0 +1,113 @@
+{
+  "source_runs": {
+    "amazon.nova-micro-v1:0": "results/20261118_100904_generate",
+    "amazon.nova-lite-v1:0": "results/20261118_110054_generate"
+  },
+  "judgement": "correct=정답 핵심정보 일치, cite_ok=출처에 실제 항목명·PDF쪽 표기",
+  "models": {
+    "amazon.nova-micro-v1:0": {
+      "correct": 4,
+      "cite_ok": 0,
+      "input_tokens_total": 17577,
+      "output_tokens_total": 550,
+      "output_tokens_mean": 110,
+      "t_generate_ms_mean": 761,
+      "t_generate_ms_min": 718,
+      "t_generate_ms_max": 870,
+      "per_q": {
+        "Q21": {
+          "correct": 1,
+          "cite_ok": 0,
+          "in": 3658,
+          "out": 91,
+          "t_gen": 736,
+          "answer": "노사협의회는 근로조건의 결정권이 있는 상시 30명 이상의 근로자를 사용하는 사업 또는 사업장에 설치해야 합니다.\n\n출처: 항목명 (PDF 213쪽)"
+        },
+        "Q04": {
+          "correct": 1,
+          "cite_ok": 0,
+          "in": 2310,
+          "out": 92,
+          "t_gen": 732,
+          "answer": "폴리텍 하이테크과정은 만 39세 이하의 취업희망자 중 2년제 대학 이상 졸업(예정)자를 대상으로 합니다.\n\n출처: 항목명 (PDF 44쪽)"
+        },
+        "Q01": {
+          "correct": 1,
+          "cite_ok": 0,
+          "in": 2815,
+          "out": 101,
+          "t_gen": 718,
+          "answer": "산업계와 협업해 구직 청년과 재직 청년을 함께 지원하는 사업인 청년미래플러스사업은 15세부터 34세까지의 청년이 참여할 수 있습니다.\n\n출처: 항목명 (PDF 25쪽)"
+        },
+        "Q24": {
+          "correct": 0,
+          "cite_ok": 0,
+          "in": 4303,
+          "out": 84,
+          "t_gen": 749,
+          "answer": "제공된 자료에서 배달라이더 쉼터를 만들려는 지자체가 받을 수 있는 비용에 대한 정보는 찾을 수 없습니다.\n\n출처: 항목명 (PDF n쪽)"
+        },
+        "Q09": {
+          "correct": 1,
+          "cite_ok": 0,
+          "in": 4491,
+          "out": 182,
+          "t_gen": 870,
+          "answer": "경력단절 여성이 취업상담과 직업교육을 받으려면 **여성새로일하기센터**를 찾아가야 합니다. 여성새로일하기센터는 경력단절 여성을 대상으로 취업상담과 직업교육 훈련, 인턴십 연계 등 맞춤형 고용서비스를 제공합니다.\n\n출처: 제공된 자료 (PDF 102, 103, 104)"
+        }
+      }
+    },
+    "amazon.nova-lite-v1:0": {
+      "correct": 5,
+      "cite_ok": 5,
+      "input_tokens_total": 17577,
+      "output_tokens_total": 450,
+      "output_tokens_mean": 90,
+      "t_generate_ms_mean": 964.4,
+      "t_generate_ms_min": 755,
+      "t_generate_ms_max": 1130,
+      "per_q": {
+        "Q21": {
+          "correct": 1,
+          "cite_ok": 1,
+          "in": 3658,
+          "out": 75,
+          "t_gen": 899,
+          "answer": "노사협의회는 상시 30명 이상의 근로자를 사용하는 사업 또는 사업장에 설치해야 합니다.  \n출처: 노사협의회 (PDF 213쪽)"
+        },
+        "Q04": {
+          "correct": 1,
+          "cite_ok": 1,
+          "in": 2310,
+          "out": 102,
+          "t_gen": 1130,
+          "answer": "폴리텍 하이테크과정은 만 39세 이하의 취업희망자 중 2년제 대학 이상 졸업(예정)자를 대상으로 한다. 출처: 폴리텍 하이테크과정 (PDF 44쪽)"
+        },
+        "Q01": {
+          "correct": 1,
+          "cite_ok": 1,
+          "in": 2815,
+          "out": 54,
+          "t_gen": 755,
+          "answer": "15세에서 34세 사이의 청년이 참여할 수 있습니다. \n\n출처: 청년미래플러스사업 (PDF 25쪽)"
+        },
+        "Q24": {
+          "correct": 1,
+          "cite_ok": 1,
+          "in": 4303,
+          "out": 117,
+          "t_gen": 954,
+          "answer": "취약노동자 일터개선 지원사업의 경우, 신규 일터개선 사업 소요경비의 최대 50~70%(최대 3억원)를 지원 받을 수 있습니다. \n\n출처: 취약노동자 일터개선 지원사업 (PDF 243, 244쪽)"
+        },
+        "Q09": {
+          "correct": 1,
+          "cite_ok": 1,
+          "in": 4491,
+          "out": 102,
+          "t_gen": 1084,
+          "answer": "경력단절 여성이 취업상담과 직업교육을 받으려면 고용복지+센터 안의 여성새로일하기센터를 찾아가야 합니다. 출처: 고용복지+센터 (PDF 103쪽)"
+        }
+      }
+    }
+  }
+}

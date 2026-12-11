@@ -1,0 +1,48 @@
+{
+  "n_chunks": {
+    "deployed": 220,
+    "local": 220
+  },
+  "embeddings_shape": {
+    "deployed": [
+      220,
+      1024
+    ],
+    "local": [
+      220,
+      1024
+    ]
+  },
+  "embeddings_max_abs_diff": 0.001077122986316681,
+  "chunks_differing": [
+    "A-0109"
+  ],
+  "metrics_deployed": {
+    "n": 30,
+    "hit@1": 0.7667,
+    "full_hit@1": 0.7667,
+    "page_hit@1": 0.7667,
+    "hit@3": 0.9667,
+    "full_hit@3": 0.9667,
+    "page_hit@3": 0.9667,
+    "hit@5": 1.0,
+    "full_hit@5": 1.0,
+    "page_hit@5": 1.0,
+    "mrr@5": 0.8694
+  },
+  "metrics_local": {
+    "n": 30,
+    "hit@1": 0.7667,
+    "full_hit@1": 0.7667,
+    "page_hit@1": 0.7667,
+    "hit@3": 0.9667,
+    "full_hit@3": 0.9667,
+    "page_hit@3": 0.9667,
+    "hit@5": 1.0,
+    "full_hit@5": 1.0,
+    "page_hit@5": 1.0,
+    "mrr@5": 0.8694
+  },
+  "per_question_rank_diff": [],
+  "all_30_equal": true
+}

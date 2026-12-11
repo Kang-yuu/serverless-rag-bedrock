@@ -1,0 +1,32 @@
+{
+  "region": "ap-southeast-2",
+  "embed_model_id": "amazon.titan-embed-text-v2:0",
+  "embed_dimensions": 1024,
+  "gen_model_id": "amazon.nova-lite-v1:0",
+  "gen_model_id_alt": "amazon.nova-micro-v1:0",
+  "gen_max_tokens": 512,
+  "top_k": 3,
+  "prices_usd": {
+    "_note": "2026-11-18 AWS 공식 출처로 확인: Bedrock 요금 페이지(시드니 선택), Lambda Price List 오퍼 파일(ap-southeast-2, 게시 2026-11-11), EC2·EBS 요금 페이지 데이터(b0.p.awsstatic.com). 퍼블릭 IPv4만 AWS 공지 기준(별도 리전 확인 안 함)",
+    "embed_per_1k_tokens": 2.6004e-05,
+    "_src_embed": "Titan Text Embeddings V2 시드니 $0.026004/1M 입력 토큰: aws.amazon.com/bedrock/pricing (Amazon > Amazon Titan, 리전 시드니). 이전 값 $0.02/1M은 미국 리전 값",
+    "gen_input_per_1k_tokens": 6.3e-05,
+    "gen_output_per_1k_tokens": 0.000252,
+    "_src_gen": "Nova Lite 시드니 $0.063/$0.252 per 1M: aws.amazon.com/bedrock/pricing (Amazon Nova, 리전 내 추론, 시드니, Standard) 공식 확인",
+    "gen_alt_input_per_1k_tokens": 3.7e-05,
+    "gen_alt_output_per_1k_tokens": 0.000148,
+    "_src_gen_alt": "Nova Micro 시드니 $0.037/$0.148 per 1M: 같은 페이지 공식 확인",
+    "lambda_per_gb_second": 1.66667e-05,
+    "lambda_per_1m_requests": 0.2,
+    "_src_lambda": "ap-southeast-2 x86 $0.0000166667/GB-초(첫 60억 GB-초), $0.20/1M 요청, 무료 100만 요청·40만 GB-초: AWSLambda Price List 오퍼 파일 공식 확인",
+    "ec2_hourly": 0.0053,
+    "_src_ec2": "t4g.nano 시드니 Linux 온디맨드 $0.0053/h: aws.amazon.com/ec2/pricing/on-demand 데이터 공식 확인",
+    "public_ipv4_hourly": 0.005,
+    "_src_ipv4": "퍼블릭 IPv4 $0.005/h(2024-02부터 전 리전 과금, AWS 공지). Function URL처럼 외부 호출을 받으려면 필요",
+    "ebs_gp3_gb_month": 0.096,
+    "ebs_gb": 8,
+    "_src_ebs": "gp3 시드니 $0.096/GB-월: EBS 요금 데이터 공식 확인",
+    "ec2_monthly_baseline": 8.29,
+    "_ec2_formula": "730h x (0.0053 + 0.005) + 8GB x 0.096 = 3.869 + 3.65 + 0.768 = 8.29"
+  }
+}

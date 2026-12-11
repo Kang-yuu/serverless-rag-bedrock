@@ -1,0 +1,89 @@
+{
+  "n_requests": 111,
+  "runs": [
+    "20261118_112914_e2_answers",
+    "20261118_113515_e2_coldwarm",
+    "20261118_113719_e2_concurrency"
+  ],
+  "prices": {
+    "_note": "2026-11-18 AWS 공식 출처로 확인: Bedrock 요금 페이지(시드니 선택), Lambda Price List 오퍼 파일(ap-southeast-2, 게시 2026-11-11), EC2·EBS 요금 페이지 데이터(b0.p.awsstatic.com). 퍼블릭 IPv4만 AWS 공지 기준(별도 리전 확인 안 함)",
+    "embed_per_1k_tokens": 2.6004e-05,
+    "_src_embed": "Titan Text Embeddings V2 시드니 $0.026004/1M 입력 토큰: aws.amazon.com/bedrock/pricing (Amazon > Amazon Titan, 리전 시드니). 이전 값 $0.02/1M은 미국 리전 값",
+    "gen_input_per_1k_tokens": 6.3e-05,
+    "gen_output_per_1k_tokens": 0.000252,
+    "_src_gen": "Nova Lite 시드니 $0.063/$0.252 per 1M: aws.amazon.com/bedrock/pricing (Amazon Nova, 리전 내 추론, 시드니, Standard) 공식 확인",
+    "gen_alt_input_per_1k_tokens": 3.7e-05,
+    "gen_alt_output_per_1k_tokens": 0.000148,
+    "_src_gen_alt": "Nova Micro 시드니 $0.037/$0.148 per 1M: 같은 페이지 공식 확인",
+    "lambda_per_gb_second": 1.66667e-05,
+    "lambda_per_1m_requests": 0.2,
+    "_src_lambda": "ap-southeast-2 x86 $0.0000166667/GB-초(첫 60억 GB-초), $0.20/1M 요청, 무료 100만 요청·40만 GB-초: AWSLambda Price List 오퍼 파일 공식 확인",
+    "ec2_hourly": 0.0053,
+    "_src_ec2": "t4g.nano 시드니 Linux 온디맨드 $0.0053/h: aws.amazon.com/ec2/pricing/on-demand 데이터 공식 확인",
+    "public_ipv4_hourly": 0.005,
+    "_src_ipv4": "퍼블릭 IPv4 $0.005/h(2024-02부터 전 리전 과금, AWS 공지). Function URL처럼 외부 호출을 받으려면 필요",
+    "ebs_gp3_gb_month": 0.096,
+    "ebs_gb": 8,
+    "_src_ebs": "gp3 시드니 $0.096/GB-월: EBS 요금 데이터 공식 확인",
+    "ec2_monthly_baseline": 8.29,
+    "_ec2_formula": "730h x (0.0053 + 0.005) + 8GB x 0.096 = 3.869 + 3.65 + 0.768 = 8.29"
+  },
+  "mean_billed_ms": 4432.486486486487,
+  "mean_gb_s": 4.432486486486487,
+  "mean_tokens": {
+    "embed_tokens": 40.73873873873874,
+    "input_tokens": 3957.6936936936936,
+    "output_tokens": 124.45945945945945
+  },
+  "per_request_usd": {
+    "embed": 1.0593701621621623e-06,
+    "gen_in": 0.0002493347027027027,
+    "gen_out": 3.1363783783783784e-05,
+    "lambda_compute": 7.387492252432432e-05,
+    "lambda_request": 2.0000000000000002e-07
+  },
+  "per_request_total_usd": 0.000355832779172973,
+  "per_request_bedrock_usd": 0.00028175785664864866,
+  "per_request_lambda_usd": 7.407492252432433e-05,
+  "per_request_total_if_nova_micro_usd": 0.00023998895935315316,
+  "measured_experiment_cost_usd": 0.0581117756932,
+  "failed_requests": 59,
+  "failed_billed_ms_total": 1116150,
+  "failed_requests_lambda_cost_usd": 0.018614337205,
+  "break_even_monthly_requests_no_free_tier": 111913.7181315009,
+  "break_even_monthly_requests_with_free_tier": 202460,
+  "monthly_table": [
+    {
+      "monthly_requests": 1000,
+      "serverless_total": 0.355832779172973,
+      "serverless_total_with_lambda_free_tier": 0.28175785664864866,
+      "ec2_total": 8.571757856648647,
+      "ec2_fixed": 8.29,
+      "bedrock_part": 0.28175785664864866
+    },
+    {
+      "monthly_requests": 10000,
+      "serverless_total": 3.55832779172973,
+      "serverless_total_with_lambda_free_tier": 2.8175785664864867,
+      "ec2_total": 11.107578566486486,
+      "ec2_fixed": 8.29,
+      "bedrock_part": 2.8175785664864867
+    },
+    {
+      "monthly_requests": 100000,
+      "serverless_total": 35.5832779172973,
+      "serverless_total_with_lambda_free_tier": 28.896597917297296,
+      "ec2_total": 36.46578566486487,
+      "ec2_fixed": 8.29,
+      "bedrock_part": 28.175785664864865
+    },
+    {
+      "monthly_requests": 1000000,
+      "serverless_total": 355.832779172973,
+      "serverless_total_with_lambda_free_tier": 348.966099172973,
+      "ec2_total": 290.0478566486487,
+      "ec2_fixed": 8.29,
+      "bedrock_part": 281.75785664864867
+    }
+  ]
+}
